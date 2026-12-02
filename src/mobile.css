@@ -1,0 +1,16 @@
+.membership-editor{display:grid;gap:8px;padding:13px 0;border-top:1px solid var(--line)}
+.membership-editor>b{font-size:11px}
+.user-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.danger-button{color:#a35650}
+.history-panel{padding:22px;display:grid;gap:13px}
+.history-row{display:flex;align-items:center;gap:9px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:#686e67}
+.type-select{max-width:260px}
+.related-options{display:grid;gap:8px;max-height:160px;overflow:auto;padding:8px 0}
+.related-options .check-row{font-size:9px;overflow-wrap:anywhere}
+.related-option-type{min-width:28px;color:#899188;font-size:8px;font-weight:700}
+.related-select{height:auto;min-height:38px;font-size:9px}
+.favorite-toggle{margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#767d75;font-size:9px;cursor:pointer}
+.favorite-toggle[aria-pressed=true]{border-color:#e4d7bf;background:#fbf6ed;color:#9e7139}
+.account-feedback{padding:10px 12px;border-radius:7px;background:#fff;margin-top:12px;font-size:10px}
+.password-entry{display:flex;gap:7px}.password-entry .text-input{flex:1;min-width:0}.password-entry .button{min-width:66px;padding:0 8px}
+@media(max-width:600px){.mobile-nav button{min-width:42px;padding:9px 4px;border:0;border-radius:7px;background:transparent;text-align:center;color:#727871;font-size:9px}}
