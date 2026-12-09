@@ -109,7 +109,9 @@ onUnmounted(() => {
         <span class="online-pill"><i :class="online ? 'is-online' : 'is-offline'"></i>{{ online ? 'En línea' : 'Sin conexión' }}</span>
         <button v-if="installPrompt" class="button button-outline" @click="installPwa">Instalar PWA</button><button class="button button-dark top-new" @click="router.push('/entry/new')">＋ Nueva entrada</button>
       </header>
-      <RouterView :project-id="projectId" :search-query="route.query.q || ''" @entry-saved="onEntrySaved" />
+      <RouterView v-slot="{ Component }" :project-id="projectId" :search-query="route.query.q || ''">
+        <component :is="Component" :project-id="projectId" :search-query="route.query.q || ''" @entry-saved="onEntrySaved" />
+      </RouterView>
       <nav v-if="session.token" class="mobile-nav"><RouterLink to="/">Inicio</RouterLink><RouterLink to="/library/errors">Errores</RouterLink><RouterLink to="/library/configurations">Configs</RouterLink><RouterLink to="/library/adrs">ADRs</RouterLink><RouterLink v-if="session.user?.role === 'Admin'" to="/admin/users">Admin</RouterLink><button @click="logout">Salir</button></nav>
     </main>
     <Transition><div v-if="toast" class="toast" role="status">{{ toast }}</div></Transition>

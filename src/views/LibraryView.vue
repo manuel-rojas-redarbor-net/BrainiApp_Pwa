@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api'
 
-const props = defineProps({ projectId: { type: Number, default: 0 }, searchQuery: { type: String, default: '' } })
+const props = defineProps({ projectId: { type: Number, default: 0 }, searchQuery: { type: String, default: '' }, moduleType: { type: String, default: '' } })
 const route = useRoute()
 const router = useRouter()
 const items = ref([])
@@ -14,10 +14,11 @@ const typeMeta = {
   errors: { type: 'error', path: 'errors', title: 'Errores', icon: '⌁', description: 'Soluciones que tú ya encontraste.' },
   configurations: { type: 'configuration', path: 'configurations', title: 'Configuraciones', icon: '⚙', description: 'Recetas técnicas para volver a usar.' },
   adrs: { type: 'adr', path: 'adr-decisions', title: 'Decisiones de arquitectura', icon: '◈', description: 'El porqué detrás de cada decisión.' },
+  'adr-decisions': { type: 'adr', path: 'adr-decisions', title: 'Decisiones de arquitectura', icon: '◈', description: 'El porqué detrás de cada decisión.' },
   favorites: { title: 'Favoritos', icon: '☆', description: 'Entradas que guardaste para volver a ellas.' },
   search: { title: 'Resultados de búsqueda', icon: '⌕', description: 'Todo lo relacionado con tu búsqueda.' },
 }
-const current = computed(() => typeMeta[String(route.params.type)] || typeMeta.errors)
+const current = computed(() => typeMeta[String(route.params.type)] || typeMeta[props.moduleType] || typeMeta.errors)
 const filtered = computed(() => {
   let list = items.value
   if (route.params.type === 'favorites') list = list.filter(x => x.isFavorite)
@@ -32,7 +33,7 @@ const filtered = computed(() => {
 async function load() {
   if (!props.projectId) { items.value = []; return }
   loading.value = true; error.value = ''
-  const targets = route.params.type === 'search' || route.params.type === 'favorites' ? ['errors', 'configurations', 'adrs'] : [String(route.params.type)]
+  const targets = ['search', 'favorites'].includes(String(route.params.type)) ? ['errors', 'configurations', 'adrs'] : [String(route.params.type) === 'adr-decisions' ? 'adrs' : String(route.params.type)]
   try {
     const lists = await Promise.all(targets.map(async key => {
       const meta = typeMeta[key]
@@ -51,7 +52,7 @@ function create() {
   router.push({ path: '/entry/new', query: { type } })
 }
 function date(value) { return value ? new Date(value).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Reciente' }
-watch(() => [props.projectId, route.params.type], load)
+watch(() => [props.projectId, props.moduleType, route.params.type], load)
 onMounted(load)
 </script>
 

@@ -6,10 +6,10 @@ const router = createRouter({
   routes: [
     { path: '/login', component: () => import('./views/LoginView.vue'), meta: { guest: true } },
     { path: '/', component: () => import('./views/HomeView.vue'), meta: { requiresAuth: true } },
-    { path: '/library/:type', component: () => import('./views/LibraryView.vue'), meta: { requiresAuth: true } },
-    { path: '/entry/new', component: () => import('./views/EntryFormView.vue'), meta: { requiresAuth: true } },
-    { path: '/entry/:type/:id', component: () => import('./views/EntryDetailView.vue'), meta: { requiresAuth: true } },
-    { path: '/admin/users', component: () => import('./views/UsersView.vue'), meta: { requiresAuth: true, isAdmin: true } },
+    { path: '/library/:type', component: () => import('./microfrontends/RemoteView.vue'), meta: { requiresAuth: true } },
+    { path: '/entry/new', component: () => import('./microfrontends/RemoteView.vue'), meta: { requiresAuth: true } },
+    { path: '/entry/:type/:id', component: () => import('./microfrontends/RemoteView.vue'), meta: { requiresAuth: true } },
+    { path: '/admin/users', component: () => import('./microfrontends/RemoteView.vue'), meta: { requiresAuth: true, isAdmin: true } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

@@ -5,8 +5,12 @@
   "private": true,
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/build-remotes.js",
     "build": "vite build",
+    "prebuild": "node scripts/build-remotes.js",
+    "build:remote": "node scripts/build-remotes.js",
     "preview": "vite preview",
+    "pretest:e2e": "npm run build && npm run build:remote -- errors http://127.0.0.1:4174/ && node -e \"require('fs').writeFileSync('dist/microfrontends.json', JSON.stringify({ errors: 'http://127.0.0.1:4174' }))\"",
     "test:e2e": "playwright test"
   },
   "keywords": [],
@@ -18,6 +22,7 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@originjs/vite-plugin-federation": "^1.4.1",
     "@playwright/test": "^1.65.2",
     "@vitejs/plugin-vue": "^5.2.4",
     "typescript": "^5.9.3",

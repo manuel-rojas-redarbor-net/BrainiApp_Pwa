@@ -11,7 +11,7 @@ const error = ref('')
 const types = [
   { key: 'error', path: 'errors', title: 'Errores registrados', singular: 'error', icon: '⌁', tone: 'amber' },
   { key: 'configuration', path: 'configurations', title: 'Configuraciones', singular: 'configuración', icon: '⚙', tone: 'blue' },
-  { key: 'adr', path: 'adr-decisions', title: 'Decisiones de arquitectura', singular: 'ADR', icon: '◈', tone: 'violet' },
+  { key: 'adr', path: 'adr-decisions', routePath: 'adrs', title: 'Decisiones de arquitectura', singular: 'ADR', icon: '◈', tone: 'violet' },
 ]
 const counts = computed(() => Object.fromEntries(types.map(type => [type.key, entries.value.filter(x => x.type === type.key).length])))
 const recent = computed(() => [...entries.value].sort((a, b) => new Date(b.registryDate) - new Date(a.registryDate)).slice(0, 5))
@@ -41,7 +41,7 @@ onMounted(load)
     </div>
     <div v-if="error" class="notice notice-error"><span>{{ error }}</span><button class="button button-small" @click="load">Reintentar</button></div>
     <div class="stat-grid">
-      <button v-for="(type, index) in types" :key="type.key" class="stat-card" @click="router.push(`/library/${type.path}`)">
+      <button v-for="(type, index) in types" :key="type.key" class="stat-card" @click="router.push(`/library/${type.routePath || type.path}`)">
         <span class="stat-top"><span :class="['stat-icon', type.tone]">{{ type.icon }}</span><span class="stat-arrow">↗</span></span>
         <strong>{{ String(counts[type.key] || 0).padStart(2, '0') }}</strong><span>{{ type.title }}</span><small>{{ index === 0 ? 'Soluciones que puedes recuperar' : index === 1 ? 'Recetas técnicas reutilizables' : 'Decisiones con su contexto' }}</small>
       </button>
